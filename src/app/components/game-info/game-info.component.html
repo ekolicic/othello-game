@@ -1,0 +1,80 @@
+<div class="game-info">
+  <h1>Othello</h1>
+
+  <div class="mode-select">
+    <button class="mode-button" [class.active]="gameService.gameMode() === GameMode.PlayerVsPlayer"
+            (click)="setGameMode(GameMode.PlayerVsPlayer)">
+      Player vs Player
+    </button>
+    <button class="mode-button" [class.active]="gameService.gameMode() === GameMode.PlayerVsComputer"
+            (click)="setGameMode(GameMode.PlayerVsComputer)">
+      Player vs Computer
+    </button>
+  </div>
+
+  @if (gameService.gameMode() === GameMode.PlayerVsComputer) {
+    <div class="computer-settings">
+      <div class="setting-row">
+        <span class="setting-label">You play:</span>
+        <div class="option-buttons">
+          <button class="option-button" [class.active]="humanColor() === Player.Black"
+                  (click)="setHumanColor(Player.Black)">Black</button>
+          <button class="option-button" [class.active]="humanColor() === Player.White"
+                  (click)="setHumanColor(Player.White)">White</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-label">Difficulty:</span>
+        <div class="option-buttons">
+          @for (level of difficulties; track level) {
+            <button class="option-button" [class.active]="gameService.difficulty() === level"
+                    (click)="setDifficulty(level)">{{ getDifficultyLabel(level) }}</button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="scores">
+    <div class="score-item">
+      <div class="piece-indicator black"></div>
+      <span class="score-label">Black:</span>
+      <span class="score-value">{{ gameService.scores().black }}</span>
+    </div>
+    <div class="score-item">
+      <div class="piece-indicator white"></div>
+      <span class="score-label">White:</span>
+      <span class="score-value">{{ gameService.scores().white }}</span>
+    </div>
+  </div>
+
+  @if (!gameService.gameOver()) {
+    <div class="current-player">
+      <span>Current Player:</span>
+      <div class="player-indicator" [class.black]="gameService.currentPlayer() === Player.Black"
+                                     [class.white]="gameService.currentPlayer() === Player.White">
+        {{ getPlayerName(gameService.currentPlayer()) }}
+      </div>
+    </div>
+
+    @if (gameService.computerThinking()) {
+      <div class="computer-thinking">Computer is thinking...</div>
+    } @else {
+      <div class="valid-moves-count">
+        Valid moves: {{ gameService.validMoves().length }}
+      </div>
+    }
+  } @else {
+    <div class="game-over">
+      <h2>Game Over!</h2>
+      @if (gameService.winner() === Player.None) {
+        <p class="winner-text">It's a tie!</p>
+      } @else {
+        <p class="winner-text">{{ getPlayerName(gameService.winner()) }} wins!</p>
+      }
+    </div>
+  }
+
+  <button class="reset-button" (click)="resetGame()">New Game</button>
+</div>

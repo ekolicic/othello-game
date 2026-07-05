@@ -1,0 +1,19 @@
+<div class="board-container">
+  <div class="board" [class.thinking]="gameService.isComputerTurn()">
+    @for (row of gameService.board(); track $index; let rowIndex = $index) {
+      <div class="row">
+        @for (cell of row; track $index; let colIndex = $index) {
+          <div 
+            [class]="getCellClass(rowIndex, colIndex)"
+            (click)="onCellClick(rowIndex, colIndex)">
+            @if (cell === Player.Black) {
+              <div class="piece black-piece"></div>
+            } @else if (cell === Player.White) {
+              <div class="piece white-piece"></div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

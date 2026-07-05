@@ -1,0 +1,117 @@
+.board-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.board {
+  display: inline-block;
+  border: 3px solid #2c3e50;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  background-color: #27ae60;
+  transition: filter 0.2s;
+}
+
+.board.thinking {
+  filter: brightness(0.85);
+  cursor: wait;
+}
+
+.board.thinking .cell {
+  cursor: wait;
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  border: 1px solid #1e8449;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.cell:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cell.valid-move {
+  background-color: rgba(241, 196, 15, 0.3);
+  cursor: pointer;
+}
+
+.cell.valid-move:hover {
+  background-color: rgba(241, 196, 15, 0.5);
+}
+
+.cell.valid-move::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(241, 196, 15, 0.6);
+}
+
+.piece {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  animation: placepiece 0.3s ease-out;
+}
+
+@keyframes placepiece {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.black-piece {
+  background: radial-gradient(circle at 30% 30%, #4a4a4a, #000000);
+  border: 1px solid #000;
+}
+
+.white-piece {
+  background: radial-gradient(circle at 30% 30%, #ffffff, #e0e0e0);
+  border: 1px solid #ccc;
+}
+
+.cell.last-move::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 3px solid #f1c40f;
+  box-shadow: 0 0 6px rgba(241, 196, 15, 0.8);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1);
+  animation: lastmove-pop 0.3s ease-out;
+}
+
+@keyframes lastmove-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
